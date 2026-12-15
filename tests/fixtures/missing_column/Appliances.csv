@@ -1,0 +1,2 @@
+Id,Name,Category,PowerWatts,Priority,EarliestStart,LatestEnd
+A01,Water Pump,Shiftable,1000,1,06:00,22:00

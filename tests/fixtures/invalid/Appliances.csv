@@ -1,0 +1,12 @@
+Id,Name,Category,PowerWatts,DurationMinutes,Priority,EarliestStart,LatestEnd
+X01,Good Pump,Shiftable,1000,60,1,06:00,22:00
+X01,Duplicate Pump,Shiftable,900,60,1,06:00,22:00
+X02,,Shiftable,500,30,2,08:00,12:00
+X03,Zero Watt Fan,Shiftable,0,30,2,08:00,12:00
+X04,Negative Duration,TimeBound,500,-15,2,08:00,12:00
+X05,Bad Time,TimeBound,500,30,2,25:00,26:00
+X06,Window Too Short,TimeBound,1000,90,2,08:00,09:00
+X07,Unknown Type,Freezer,300,60,2,00:00,23:59
+X08,Good UPS,Backup,400,120,1,00:00,23:59
+X09,Text Watts,Shiftable,abc,30,2,08:00,12:00
+X10,Odd Times,TimeBound,700,30,3,07:10,09:50
