@@ -1,0 +1,14 @@
+{
+  "name": "VoltGuard (C++17)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+  "postCreateCommand": "cmake -S . -B build && cmake --build build --parallel",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "bierner.markdown-mermaid"
+      ]
+    }
+  }
+}

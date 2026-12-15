@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build & test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Unit and integration tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Batch runs for every zone and prediction model
+        if: runner.os == 'Linux'
+        run: |
+          for zone in A B C D; do
+            for model in fixed historical weighted; do
+              ./build/voltguard --data data --zone "$zone" --model "$model" --compare --no-timeline \
+                --output "ci_${zone}_${model}.csv" > /dev/null
+            done
+          done
+          ./build/voltguard --data data --zone A --model weighted --strategy disruption --compare
+
+  gis-scripts:
+    name: GIS preprocessing scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate synthetic GIS inputs
+        run: python gis/scripts/generate_synthetic_data.py
+
+      - name: Spatial join and CSV export
+        run: python gis/scripts/spatial_join_export.py
+
+      - name: Exported files match the committed data
+        run: git diff --ignore-cr-at-eol --exit-code -- data/Outages.csv data/ZoneProfiles.csv gis/data
+
+      - name: Cross-check prediction formulas
+        run: python gis/scripts/check_zone_risk.py
