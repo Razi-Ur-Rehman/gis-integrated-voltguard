@@ -1,0 +1,9 @@
+ZoneId,PredictionModel,Strategy,ApplianceId,Appliance,Category,PowerWatts,Priority,StartTime,EndTime,Status,PeakRiskPercent,RiskExposureHours,Explanation
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A06,Electric Geyser,Shiftable,1500,2,05:00,05:45,Scheduled,0.0,0.000,Least outage-risk exposure; Continuous cycle placed in a safe grid window; peak load 1500/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A01,Water Pump,Shiftable,1000,1,06:00,07:00,Scheduled,0.0,0.000,Least outage-risk exposure; Continuous cycle placed in a safe grid window; peak load 1000/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A03,Microwave,Time-Bound,1200,1,07:00,07:15,Scheduled,0.0,0.000,Least outage-risk exposure; Kept inside the required window 07:00 - 08:30; peak load 1200/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A02,Washing Machine,Shiftable,600,2,09:15,10:15,Scheduled,0.0,0.000,Least outage-risk exposure; Continuous cycle placed in a safe grid window; peak load 600/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A07,Vacuum Cleaner,Time-Bound,800,4,10:00,10:30,Scheduled,0.0,0.000,Least outage-risk exposure; Kept inside the required window 10:00 - 13:00; peak load 1400/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A04,Electric Iron,Time-Bound,1000,3,17:00,17:30,Scheduled,0.0,0.000,Least outage-risk exposure; Kept inside the required window 17:00 - 19:30; peak load 1000/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A08,Electric Oven,Time-Bound,1800,2,18:00,18:45,Scheduled,0.0,0.000,Least outage-risk exposure; Kept inside the required window 18:00 - 20:00; peak load 2200/2500 W
+A,Seven-Day Weighted Adaptive,Minimize-Disruption,A05,UPS Charger,Backup,400,1,18:00,20:00,Scheduled,0.0,0.000,Least outage-risk exposure; Charged on grid power before the high-risk outage interval at 20:00; peak load 400/2500 W

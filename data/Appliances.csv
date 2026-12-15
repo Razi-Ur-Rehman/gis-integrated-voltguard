@@ -1,0 +1,11 @@
+# Household appliance profile (sample). Priority 1 = most important.
+# Category: Shiftable | TimeBound | Backup. Times are HH:MM; 23:59 means end of day.
+Id,Name,Category,PowerWatts,DurationMinutes,Priority,EarliestStart,LatestEnd
+A01,Water Pump,Shiftable,1000,60,1,06:00,22:00
+A02,Washing Machine,Shiftable,600,60,2,08:00,20:00
+A03,Microwave,TimeBound,1200,15,1,07:00,08:30
+A04,Electric Iron,TimeBound,1000,30,3,17:00,19:30
+A05,UPS Charger,Backup,400,120,1,00:00,23:59
+A06,Electric Geyser,Shiftable,1500,45,2,05:00,09:00
+A07,Vacuum Cleaner,TimeBound,800,30,4,10:00,13:00
+A08,Electric Oven,TimeBound,1800,45,2,18:00,20:00
