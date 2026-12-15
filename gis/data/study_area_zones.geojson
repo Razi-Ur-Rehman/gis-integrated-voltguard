@@ -1,0 +1,160 @@
+{
+  "type": "FeatureCollection",
+  "name": "study_area_zones",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "A",
+        "zone_name": "Residential Area 1",
+        "land_use": "Residential"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.0,
+              33.69
+            ],
+            [
+              73.03,
+              33.69
+            ],
+            [
+              73.03,
+              33.715
+            ],
+            [
+              73.005,
+              33.715
+            ],
+            [
+              73.0,
+              33.71
+            ],
+            [
+              73.0,
+              33.69
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "B",
+        "zone_name": "Residential Area 2",
+        "land_use": "Residential"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.03,
+              33.69
+            ],
+            [
+              73.06,
+              33.69
+            ],
+            [
+              73.06,
+              33.71
+            ],
+            [
+              73.055,
+              33.715
+            ],
+            [
+              73.03,
+              33.715
+            ],
+            [
+              73.03,
+              33.69
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "C",
+        "zone_name": "Commercial Area",
+        "land_use": "Commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.0,
+              33.665
+            ],
+            [
+              73.03,
+              33.665
+            ],
+            [
+              73.03,
+              33.69
+            ],
+            [
+              73.0,
+              33.69
+            ],
+            [
+              73.0,
+              33.665
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "D",
+        "zone_name": "Mixed-Use Area",
+        "land_use": "Mixed-Use"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.03,
+              33.665
+            ],
+            [
+              73.06,
+              33.665
+            ],
+            [
+              73.06,
+              33.69
+            ],
+            [
+              73.03,
+              33.69
+            ],
+            [
+              73.03,
+              33.665
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

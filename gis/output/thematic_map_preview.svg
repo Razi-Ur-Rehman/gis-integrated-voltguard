@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="520" font-family="Arial">
+<rect width="640" height="520" fill="white"/>
+<text x="20" y="25" font-size="16" font-weight="bold">VoltGuard - Average outage hours per observed day</text>
+<polygon points="40.0,220.0 320.0,220.0 320.0,40.0 86.7,40.0 40.0,76.0 40.0,220.0" fill="#fdbb84" stroke="#333" stroke-width="1.5"/>
+<text x="141.1" y="128.0" font-size="13" text-anchor="middle" font-weight="bold">Zone A</text>
+<text x="141.1" y="144.0" font-size="11" text-anchor="middle">Residential Area 1</text>
+<text x="141.1" y="160.0" font-size="11" text-anchor="middle">2.97 h/day (Moderate)</text>
+<polygon points="320.0,220.0 600.0,220.0 600.0,76.0 553.3,40.0 320.0,40.0 320.0,220.0" fill="#fdbb84" stroke="#333" stroke-width="1.5"/>
+<text x="452.2" y="128.0" font-size="13" text-anchor="middle" font-weight="bold">Zone B</text>
+<text x="452.2" y="144.0" font-size="11" text-anchor="middle">Residential Area 2</text>
+<text x="452.2" y="160.0" font-size="11" text-anchor="middle">2.79 h/day (Moderate)</text>
+<polygon points="40.0,400.0 320.0,400.0 320.0,220.0 40.0,220.0 40.0,400.0" fill="#fee8c8" stroke="#333" stroke-width="1.5"/>
+<text x="152.0" y="320.0" font-size="13" text-anchor="middle" font-weight="bold">Zone C</text>
+<text x="152.0" y="336.0" font-size="11" text-anchor="middle">Commercial Area</text>
+<text x="152.0" y="352.0" font-size="11" text-anchor="middle">0.57 h/day (Low)</text>
+<polygon points="320.0,400.0 600.0,400.0 600.0,220.0 320.0,220.0 320.0,400.0" fill="#fdbb84" stroke="#333" stroke-width="1.5"/>
+<text x="432.0" y="320.0" font-size="13" text-anchor="middle" font-weight="bold">Zone D</text>
+<text x="432.0" y="336.0" font-size="11" text-anchor="middle">Mixed-Use Area</text>
+<text x="432.0" y="352.0" font-size="11" text-anchor="middle">2.06 h/day (Moderate)</text>
+<rect x="20" y="450" width="18" height="14" fill="#fee8c8" stroke="#333"/>
+<text x="44" y="462" font-size="12">Low (< 1.5 h)</text>
+<rect x="170" y="450" width="18" height="14" fill="#fdbb84" stroke="#333"/>
+<text x="194" y="462" font-size="12">Moderate (1.5-3 h)</text>
+<rect x="320" y="450" width="18" height="14" fill="#e34a33" stroke="#333"/>
+<text x="344" y="462" font-size="12">High (>= 3 h)</text>
+<text x="20" y="490" font-size="11" fill="#a00">Synthetic, illustrative data - not real outage records.</text>
+<text x="20" y="506" font-size="11">Preview only; produce the final thematic map in QGIS.</text>
+</svg>

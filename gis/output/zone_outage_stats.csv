@@ -1,0 +1,5 @@
+ZoneId,ZoneName,ObservedDays,OutageRecords,AvgOutageHoursPerDay,RiskCategory
+A,Residential Area 1,28,60,2.97,Moderate
+B,Residential Area 2,25,43,2.79,Moderate
+C,Commercial Area,28,15,0.57,Low
+D,Mixed-Use Area,27,44,2.06,Moderate
