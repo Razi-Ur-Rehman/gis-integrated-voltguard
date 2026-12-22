@@ -7,3 +7,5 @@ out/
 *.o
 *.obj
 __pycache__/
+node_modules/
+.dashboard-*.csv

@@ -1,7 +1,14 @@
 {
   "name": "VoltGuard (C++17)",
   "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
   "postCreateCommand": "cmake -S . -B build && cmake --build build --parallel",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "VoltGuard dashboard", "onAutoForward": "openBrowser" }
+  },
   "customizations": {
     "vscode": {
       "extensions": [

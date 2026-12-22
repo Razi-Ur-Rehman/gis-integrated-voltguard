@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoltGuard Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#9889;</span>
+      <div>
+        <h1>VoltGuard</h1>
+        <p>GIS-Integrated Smart Load-Shedding &amp; Appliance Schedule Optimizer</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="engine-status" class="pill pill-muted">Checking engine&hellip;</span>
+      <a class="pill pill-link" href="https://github.com/Razi-Ur-Rehman/gis-integrated-voltguard" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Plan settings</h2>
+        <label>Data set <select id="data-set"></select></label>
+        <label>Geographical zone <select id="zone"></select></label>
+        <label>Prediction model
+          <select id="model">
+            <option value="weighted">Seven-Day Weighted Adaptive</option>
+            <option value="historical">Historical Frequency</option>
+            <option value="fixed">Fixed Feeder Schedule</option>
+          </select>
+        </label>
+        <label id="feeder-row" class="hidden">Feeder pattern (start, minutes off, repeat)
+          <input id="feeder" value="09:00,60,240" placeholder="09:00,60,240">
+        </label>
+        <label>Scheduling strategy
+          <select id="strategy">
+            <option value="disruption">Minimize-Disruption</option>
+            <option value="priority">Priority-First</option>
+            <option value="peak">Peak-Load-Balancing</option>
+          </select>
+        </label>
+        <label>Household load limit (W)
+          <input id="max-load" type="number" min="100" max="100000" step="100" value="2500">
+        </label>
+        <button id="generate" class="btn">Generate plan</button>
+        <p class="hint">Runs the C++ program with these options.</p>
+      </section>
+
+      <section class="card">
+        <h2>Study area</h2>
+        <div id="map" class="map"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--zone-low)"></i>Low &lt; 1.5 h</span>
+          <span><i class="sw" style="background:var(--zone-mod)"></i>1.5&ndash;3 h</span>
+          <span><i class="sw" style="background:var(--zone-high)"></i>&ge; 3 h</span>
+        </div>
+        <p class="hint">Average outage hours per observed day. Dots: outage reports. Click a zone to plan for it. Synthetic data.</p>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div id="alert" class="alert hidden"></div>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Daily appliance plan</h2>
+          <div class="legend">
+            <span><i class="sw" style="background:var(--cat-shift)"></i>Shiftable</span>
+            <span><i class="sw" style="background:var(--cat-time)"></i>Time-Bound</span>
+            <span><i class="sw" style="background:var(--cat-ups)"></i>Backup (UPS)</span>
+            <span><i class="sw" style="background:var(--risk-mod)"></i>Moderate risk</span>
+            <span><i class="sw" style="background:var(--risk-high)"></i>High risk</span>
+          </div>
+        </div>
+        <p id="plan-meta" class="meta"></p>
+        <div id="gantt" class="chart"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Load profile (peak per hour)</h2>
+          <div id="load" class="chart"></div>
+        </section>
+        <section class="card">
+          <h2>Predicted outage-risk windows</h2>
+          <div id="windows"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Strategy comparison</h2>
+        <div class="grid-2 tight">
+          <div id="compare-table"></div>
+          <div id="compare-chart" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Schedule details</h2>
+        <div id="schedule"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Zone outage summary</h2>
+          <div id="zones-table"></div>
+        </section>
+        <section class="card">
+          <h2>Data validation</h2>
+          <div id="validation"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <details>
+          <summary><h2>C++ engine output</h2><span class="hint">the exact command and console text behind this page</span></summary>
+          <pre id="command" class="cmd"></pre>
+          <pre id="stdout" class="console"></pre>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

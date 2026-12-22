@@ -130,6 +130,16 @@ Time Window   | Appliance        | Type       | Load   | Status
               |   -> ...; Charged on grid power before the high-risk outage interval at 20:00; ...
 ```
 
+## Dashboard
+
+A web dashboard runs the C++ program with the options you pick and draws the results (plan timeline, load profile, risk windows, strategy comparison, zone map, validation report, raw engine output):
+
+```bash
+node dashboard/server.js     # then open http://localhost:8080
+```
+
+See `dashboard/README.md`. Node.js 18+ is needed; the Codespaces dev container installs it.
+
 ## Data files
 
 | File | Columns |
